@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/page-shell";
 import { Newspaper, Tv, Award, ExternalLink } from "lucide-react";
 import observador2023Img from "@/assets/Media_Observador2023.jpg";
+import publicoGuitarraImg from "@/assets/Media_PublicoGuitarra.jpg";
 import filhosMadrugadaImg from "@/assets/Media_FilhosMadrugada.jpg";
 import observadorLifestyleImg from "@/assets/Media_ObservadorLifestyle.jpg";
 import rocheImg from "@/assets/Media_Roche.jpg";
@@ -34,6 +35,15 @@ const items: MediaItem[] = [
     body: "Interview about the first steps of the BrainStim project, funded by the La Caixa Foundation: what brain waves are, what they do, and how we might stimulate or predict them.",
     image: observador2023Img,
     url: "https://observador.pt/2023/09/25/que-ondas-cerebrais-sao-estas/",
+  },
+  {
+    date: "7 February 2023",
+    type: "Print",
+    outlet: "Público",
+    title: "\"E se o cérebro criasse vibrações como uma guitarra?\"",
+    body: "Scientists from the Champalimaud Foundation and University of Minho identified resonance waves in the brain activity of rats — waves resembling the vibrations of a guitar's body that connect distant brain regions, central to how the brain functions. Covers our Nature Communications study on ultrafast fMRI in female rat brains.",
+    image: publicoGuitarraImg,
+    url: "https://www.publico.pt/2023/02/07/ciencia/noticia/cerebro-criasse-vibracoes-sonoras-guitarra-estudo-portugues-sugere-sim-2037782",
   },
   {
     date: "April 2022",
