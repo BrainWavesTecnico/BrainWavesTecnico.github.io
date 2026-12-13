@@ -36,6 +36,13 @@ type News = { date: string; tag: string; title: string; body: ReactNode; bullets
 
 const items: News[] = [
   {
+    date: "13 December 2026",
+    tag: "Milestone",
+    title: "Vivek defends his PhD viva — and his paper is published!",
+    body: "Vivek Sharma successfully defended his PhD viva in Nijmegen, the Netherlands — and the very next day, our paper with Paul Tiesinga was published in Scientific Reports! We first discussed this project at the Brain Modes conference in Hamburg in 2023, talking about how even the shape of the waveform used in brain stimulation could make a difference, and have been working on it together ever since. Using a whole-brain model of delay-coupled oscillators constrained by human structural connectivity, we show that waveform shape — sinusoidal, square, triangular, sawtooth or pulsed — systematically modulates how rhythmic brain stimulation affects large-scale alpha-band dynamics, even when frequency and peak amplitude are held constant. So glad to see it out!",
+    url: "https://doi.org/10.1038/s41598-026-83322-8",
+  },
+  {
     date: "9 December 2026",
     tag: "Milestone",
     title: "Joana's brain, 3D printed!",
