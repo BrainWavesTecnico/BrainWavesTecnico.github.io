@@ -24,9 +24,18 @@ export const Route = createFileRoute("/media")({
 });
 
 type Link = { label: string; url: string };
-type MediaItem = { date: string; type: "TV" | "Print" | "Award"; outlet: string; title: string; body: string; image?: string; url?: string; links?: Link[] };
+type MediaItem = { date: string; type: "TV" | "Print" | "Award"; outlet: string; title: string; body: string; image?: string; imagePosition?: string; url?: string; links?: Link[] };
 
 const items: MediaItem[] = [
+  {
+    date: "December 2025",
+    type: "TV",
+    outlet: "Observador — Mentes Brilhantes",
+    title: "\"O mistério das ondas cerebrais\"",
+    body: "Featured in Observador's \"Mentes Brilhantes\" series, discussing how the brain's mysterious activity patterns are altered in neurological and psychiatric disease, and how my research aims to decode these signals.",
+    image: "https://img.youtube.com/vi/Ca2GfXBXWjU/hqdefault.jpg",
+    url: "https://observador.pt/programas/mentes-brilhantes/o-misterio-das-ondas-cerebrais/",
+  },
   {
     date: "September 2023",
     type: "Print",
@@ -90,6 +99,7 @@ const items: MediaItem[] = [
     title: "Interview for Portuguese TV",
     body: "Interview segment (minute 10 to 22) for the programme 'Mentes que Brilham' (Brilliant Minds).",
     image: portoCanalImg,
+    imagePosition: "object-top",
     url: "http://videos.sapo.pt/e0P2CNw8P7nkvk8V4cEL?jwsource=cl",
   },
   {
@@ -154,7 +164,7 @@ function MediaPage() {
             const tile = (
               <div className="glass-card overflow-hidden h-full flex flex-col hover:border-primary/60 transition">
                 {m.image ? (
-                  <img src={m.image} alt={m.title} className="h-48 w-full object-cover" />
+                  <img src={m.image} alt={m.title} className={`h-48 w-full object-cover ${m.imagePosition ?? ""}`} />
                 ) : (
                   <div className="h-48 w-full flex items-center justify-center bg-secondary/40">
                     <Icon className="h-10 w-10 text-primary" />
