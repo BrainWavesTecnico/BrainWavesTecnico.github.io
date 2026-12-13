@@ -39,7 +39,7 @@ const items: News[] = [
     date: "9 December 2026",
     tag: "Milestone",
     title: "Joana's brain, 3D printed!",
-    body: "Using our new 3D printer at LaSEEB/ISR, we printed a life-size model of Joana's own brain, reconstructed directly from her own MRI scans — a fun, tangible demonstration of turning neuroimaging data into a physical object the team could hold, split open and explore.",
+    body: "Great work by Haeun Sun, who used our new 3D printer at LaSEEB/ISR to print a life-size model of Joana's own brain, reconstructed directly from her own MRI scans — a fun, tangible demonstration of turning neuroimaging data into a physical object the team could hold, split open and explore.",
     images: [brainPrintPrinterImg, brainPrintHoldingImg, brainPrintHatImg, brainPrintHalvesImg, brainPrintSideImg],
   },
   {
