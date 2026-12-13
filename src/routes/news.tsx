@@ -38,8 +38,8 @@ const items: News[] = [
   {
     date: "13 December 2026",
     tag: "Milestone",
-    title: "Vivek defends his PhD viva — and his paper is published!",
-    body: "Vivek Sharma successfully defended his PhD viva in Nijmegen, the Netherlands — and the very next day, our paper with Paul Tiesinga was published in Scientific Reports, showing that the shape of a stimulation waveform, not just its frequency and amplitude, shapes its effect on brain network dynamics. We first discussed this project at the Brain Modes conference in Hamburg in 2023, and have been working on it together ever since. So glad to see it out!",
+    title: "New paper: Waveform shape shapes the effects of brain stimulation",
+    body: "Our paper with Vivek Sharma, a collaborator from India, and Paul Tiesinga was published in Scientific Reports, showing that the shape of a stimulation waveform, not just its frequency and amplitude, shapes its effect on brain network dynamics. We first discussed this project at the Brain Modes conference in Hamburg in 2023, and have been working on it together ever since. Vivek happened to finish his PhD in the Netherlands the very same week — congratulations to him too!",
     url: "https://doi.org/10.1038/s41598-026-83322-8",
   },
   {
