@@ -21,6 +21,7 @@ const links = [
   { to: "/news", label: "News" },
   { to: "/cv", label: "CV & Projects" },
   { to: "/talks", label: "Talks" },
+  { to: "/media", label: "Media" },
   { to: "/tools", label: "Tools" },
 ] as const;
 

@@ -14,6 +14,7 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TalksRouteImport } from './routes/talks'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -42,6 +43,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CvRoute = CvRouteImport.update({
   id: '/cv',
   path: '/cv',
@@ -56,6 +62,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/publications': typeof PublicationsRoute
   '/talks': typeof TalksRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/publications': typeof PublicationsRoute
   '/talks': typeof TalksRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/publications': typeof PublicationsRoute
   '/talks': typeof TalksRoute
@@ -86,17 +95,27 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cv'
+    | '/media'
     | '/news'
     | '/publications'
     | '/talks'
     | '/team'
     | '/tools'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cv' | '/news' | '/publications' | '/talks' | '/team' | '/tools'
+  to:
+    | '/'
+    | '/cv'
+    | '/media'
+    | '/news'
+    | '/publications'
+    | '/talks'
+    | '/team'
+    | '/tools'
   id:
     | '__root__'
     | '/'
     | '/cv'
+    | '/media'
     | '/news'
     | '/publications'
     | '/talks'
@@ -107,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CvRoute: typeof CvRoute
+  MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRoute
   PublicationsRoute: typeof PublicationsRoute
   TalksRoute: typeof TalksRoute
@@ -151,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cv': {
       id: '/cv'
       path: '/cv'
@@ -171,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CvRoute: CvRoute,
+  MediaRoute: MediaRoute,
   NewsRoute: NewsRoute,
   PublicationsRoute: PublicationsRoute,
   TalksRoute: TalksRoute,

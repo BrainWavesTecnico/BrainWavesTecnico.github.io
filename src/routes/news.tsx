@@ -14,6 +14,11 @@ import anniversaryDrawingImg from "@/assets/Anniversary_Drawing1.jpeg";
 import anniversaryGroupImg from "@/assets/Anniversary_Group.jpeg";
 import anniversaryCakeImg from "@/assets/Anniversary_Cake.jpeg";
 import anniversaryCandleImg from "@/assets/Anniversary_Candle.jpeg";
+import brainPrintPrinterImg from "@/assets/BrainPrint_Printer.jpg";
+import brainPrintHoldingImg from "@/assets/BrainPrint_Holding.jpg";
+import brainPrintHatImg from "@/assets/BrainPrint_Hat.jpg";
+import brainPrintHalvesImg from "@/assets/BrainPrint_Halves.jpg";
+import brainPrintSideImg from "@/assets/BrainPrint_Side.jpg";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -30,6 +35,20 @@ export const Route = createFileRoute("/news")({
 type News = { date: string; tag: string; title: string; body: ReactNode; bullets?: string[]; note?: string; url?: string; images?: string[]; imagesFit?: "cover" | "contain"; youtubeId?: string };
 
 const items: News[] = [
+  {
+    date: "13 December 2026",
+    tag: "Milestone",
+    title: "New paper: Waveform shape shapes the effects of brain stimulation",
+    body: "Our paper with Vivek Sharma, a collaborator from India, and Paul Tiesinga was published in Scientific Reports, showing that the shape of a stimulation waveform, not just its frequency and amplitude, shapes its effect on brain network dynamics. We first discussed this project at the Brain Modes conference in Hamburg in 2023, and have been working on it together ever since. Vivek happened to finish his PhD in the Netherlands the very same week — congratulations to him too!",
+    url: "https://doi.org/10.1038/s41598-026-83322-8",
+  },
+  {
+    date: "9 December 2026",
+    tag: "Milestone",
+    title: "Joana's brain, 3D printed!",
+    body: "Great work by Haeun Sun, who used our new 3D printer at LaSEEB/ISR to print a life-size model of Joana's own brain, reconstructed directly from her own MRI scans — a fun, tangible demonstration of turning neuroimaging data into a physical object the team could hold, split open and explore.",
+    images: [brainPrintHalvesImg, brainPrintPrinterImg, brainPrintHoldingImg, brainPrintHatImg, brainPrintSideImg],
+  },
   {
     date: "14 October 2026",
     tag: "Milestone",

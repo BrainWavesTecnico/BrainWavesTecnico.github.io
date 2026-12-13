@@ -636,9 +636,9 @@ const pubs: Pub[] = [
   {
     "year": 2026,
     "authors": "Sharma, Vivek; Tiesinga, Paul HE; Cabral, Joana",
-    "title": "How stimulation waveform shape affects collective oscillations in the brain networks",
-    "venue": "bioRxiv :2026.06. 16.732561",
-    "url": "https://scholar.google.com/scholar?q=How%20stimulation%20waveform%20shape%20affects%20collective%20oscillations%20in%20the%20brain%20networks"
+    "title": "Waveform shape modulates the entrainment of collective oscillations in brain networks",
+    "venue": "Scientific Reports (2026)",
+    "url": "https://doi.org/10.1038/s41598-026-83322-8"
   }
 ];
 
