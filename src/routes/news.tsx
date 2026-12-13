@@ -14,6 +14,11 @@ import anniversaryDrawingImg from "@/assets/Anniversary_Drawing1.jpeg";
 import anniversaryGroupImg from "@/assets/Anniversary_Group.jpeg";
 import anniversaryCakeImg from "@/assets/Anniversary_Cake.jpeg";
 import anniversaryCandleImg from "@/assets/Anniversary_Candle.jpeg";
+import brainPrintPrinterImg from "@/assets/BrainPrint_Printer.jpg";
+import brainPrintHoldingImg from "@/assets/BrainPrint_Holding.jpg";
+import brainPrintHatImg from "@/assets/BrainPrint_Hat.jpg";
+import brainPrintHalvesImg from "@/assets/BrainPrint_Halves.jpg";
+import brainPrintSideImg from "@/assets/BrainPrint_Side.jpg";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -30,6 +35,13 @@ export const Route = createFileRoute("/news")({
 type News = { date: string; tag: string; title: string; body: ReactNode; bullets?: string[]; note?: string; url?: string; images?: string[]; imagesFit?: "cover" | "contain"; youtubeId?: string };
 
 const items: News[] = [
+  {
+    date: "9 December 2026",
+    tag: "Milestone",
+    title: "Joana's brain, 3D printed!",
+    body: "Using our new 3D printer at LaSEEB/ISR, we printed a life-size model of Joana's own brain, reconstructed directly from her own MRI scans — a fun, tangible demonstration of turning neuroimaging data into a physical object the team could hold, split open and explore.",
+    images: [brainPrintPrinterImg, brainPrintHoldingImg, brainPrintHatImg, brainPrintHalvesImg, brainPrintSideImg],
+  },
   {
     date: "14 October 2026",
     tag: "Milestone",
