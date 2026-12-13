@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/page-shell";
 import { Newspaper, Tv, Award, ExternalLink } from "lucide-react";
+import observador2023Img from "@/assets/Media_Observador2023.jpg";
+import filhosMadrugadaImg from "@/assets/Media_FilhosMadrugada.jpg";
+import observadorLifestyleImg from "@/assets/Media_ObservadorLifestyle.jpg";
+import rocheImg from "@/assets/Media_Roche.jpg";
+import activaImg from "@/assets/Media_Activa.jpg";
+import portoCanalImg from "@/assets/Media_PortoCanal.jpg";
+import noticiasMagazineImg from "@/assets/Media_NoticiasMagazine.jpg";
+import laurindaAlvesImg from "@/assets/Media_LaurindaAlves.jpg";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -15,7 +23,7 @@ export const Route = createFileRoute("/media")({
 });
 
 type Link = { label: string; url: string };
-type MediaItem = { date: string; type: "TV" | "Print" | "Award"; outlet: string; title: string; body: string; url?: string; links?: Link[] };
+type MediaItem = { date: string; type: "TV" | "Print" | "Award"; outlet: string; title: string; body: string; image?: string; url?: string; links?: Link[] };
 
 const items: MediaItem[] = [
   {
@@ -24,6 +32,7 @@ const items: MediaItem[] = [
     outlet: "Observador",
     title: "\"Que ondas cerebrais são estas?\"",
     body: "Interview about the first steps of the BrainStim project, funded by the La Caixa Foundation: what brain waves are, what they do, and how we might stimulate or predict them.",
+    image: observador2023Img,
     url: "https://observador.pt/2023/09/25/que-ondas-cerebrais-sao-estas/",
   },
   {
@@ -32,6 +41,7 @@ const items: MediaItem[] = [
     outlet: "Observador Lifestyle Magazine",
     title: "8-page interview on life in the Portuguese countryside",
     body: "A feature on our family's move to the Portuguese countryside with our 3 young kids in April 2020, triggered by the COVID outbreak. The piece focuses mostly on my partner, Mircea Anghel, but also touches on my research life.",
+    image: observadorLifestyleImg,
   },
   {
     date: "April 2021",
@@ -39,6 +49,7 @@ const items: MediaItem[] = [
     outlet: "RTP3 — Filhos da Madrugada",
     title: "Interview for Portuguese TV",
     body: "The series 'Filhos da Madrugada' (Sons of the Dawn) interviews Portuguese personalities born after the 1974 revolution, focusing on the doors opened by Freedom Day. I spoke about the importance of freedom of thought and speech, and about choosing to travel, live abroad, and build my own career and family.",
+    image: filhosMadrugadaImg,
     url: "https://www.rtp.pt/play/p8721/e535980/os-filhos-da-madrugada",
   },
   {
@@ -47,6 +58,7 @@ const items: MediaItem[] = [
     outlet: "ACTIVA Magazine",
     title: "Nominated, Prémios Mulheres Inspiradoras (Inspiring Women Awards)",
     body: "Nominated in the Science category of the Inspiring Women Awards 2020.",
+    image: activaImg,
     url: "https://activa.sapo.pt/mulheres-inspiradoras/2021-01-25-premios-mulheres-inspiradoras-2020-conheca-melhor-as-quatro-nomeadas-na-categoria-ciencia/",
   },
   {
@@ -55,6 +67,7 @@ const items: MediaItem[] = [
     outlet: "Público",
     title: "Finalist, Roche \"Building Tomorrow Together\" challenge",
     body: "Named one of the 10 finalists in Roche's open innovation competition to accelerate science and technology-based ideas for neurological challenges.",
+    image: rocheImg,
     links: [
       { label: "Announcement (28 May 2020)", url: "http://pt.cision.com/cp2013/ClippingDetails.aspx?id=2996ed4f-2664-42d3-8917-a4f397e81a40&analises=1" },
       { label: "Extended online version", url: "https://www.publico.pt/2020/05/27/estudiop/artigo/building-tomorrow-together-neurociencias-aceleracao-1918356" },
@@ -66,6 +79,7 @@ const items: MediaItem[] = [
     outlet: "Porto Canal — Mentes que Brilham",
     title: "Interview for Portuguese TV",
     body: "Interview segment (minute 10 to 22) for the programme 'Mentes que Brilham' (Brilliant Minds).",
+    image: portoCanalImg,
     url: "http://videos.sapo.pt/e0P2CNw8P7nkvk8V4cEL?jwsource=cl",
   },
   {
@@ -74,6 +88,7 @@ const items: MediaItem[] = [
     outlet: "Notícias Magazine",
     title: "\"Joana Cabral: A matemática do Cérebro\"",
     body: "Feature interview on the mathematics of the brain, published in Notícias Magazine, Portugal.",
+    image: noticiasMagazineImg,
     url: "https://www.noticiasmagazine.pt/2019/joana-cabral-a-matematica-do-cerebro/historias/240117/",
   },
   {
@@ -103,6 +118,7 @@ const items: MediaItem[] = [
     outlet: "Laurinda Alves — Substâncias da Vida / Portugueses sem Fronteiras",
     title: "\"Joana Cabral, Neurocientista Computacional\"",
     body: "Interview for the TV show 'Portugueses sem Fronteiras' (Portuguese Without Borders), by journalist Laurinda Alves.",
+    image: laurindaAlvesImg,
     url: "https://laurindaalves.blogs.sapo.pt/339383.html?thread=2553271",
   },
   {
@@ -122,47 +138,53 @@ function MediaPage() {
     <PageShell>
       <PageHeader eyebrow="Outreach" title="Media" description="TV, press and magazine coverage featuring Joana Cabral and the BrainWaves Group." />
       <div className="container-page py-12">
-        <ol className="relative border-l border-border/60 ml-3 space-y-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((m, i) => {
             const Icon = typeIcon[m.type];
-            const card = (
-              <div className="glass-card p-5">
-                <div className="flex items-center gap-3 text-xs uppercase tracking-wider">
-                  <span className="text-muted-foreground">{m.date}</span>
-                  <span className="rounded-full bg-secondary px-2 py-0.5 text-primary">{m.type}</span>
-                </div>
-                <h3 className="mt-2 font-semibold">{m.title}</h3>
-                <div className="mt-1 text-sm text-primary">{m.outlet}</div>
-                <p className="mt-2 text-sm text-muted-foreground">{m.body}</p>
-                {m.links && (
-                  <ul className="mt-3 space-y-1">
-                    {m.links.map((l, j) => (
-                      <li key={j}>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                          {l.label} <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+            const tile = (
+              <div className="glass-card overflow-hidden h-full flex flex-col hover:border-primary/60 transition">
+                {m.image ? (
+                  <img src={m.image} alt={m.title} className="h-48 w-full object-cover" />
+                ) : (
+                  <div className="h-48 w-full flex items-center justify-center bg-secondary/40">
+                    <Icon className="h-10 w-10 text-primary" />
+                  </div>
                 )}
+                <div className="p-5 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 text-xs uppercase tracking-wider">
+                    <span className="text-muted-foreground">{m.date}</span>
+                    <span className="rounded-full bg-secondary px-2 py-0.5 text-primary">{m.type}</span>
+                  </div>
+                  <h3 className="mt-2 font-semibold">{m.title}</h3>
+                  <div className="mt-1 text-sm text-primary">{m.outlet}</div>
+                  <p className="mt-2 text-sm text-muted-foreground flex-1">{m.body}</p>
+                  {m.links && (
+                    <ul className="mt-3 space-y-1">
+                      {m.links.map((l, j) => (
+                        <li key={j}>
+                          <a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                            {l.label} <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             );
             return (
-              <li key={i} className="ml-6">
-                <span className="absolute -left-2.5 h-5 w-5 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center">
-                  <Icon className="h-2.5 w-2.5 text-primary" />
-                </span>
+              <div key={i}>
                 {m.url ? (
-                  <a href={m.url} target="_blank" rel="noopener noreferrer" className="block hover:opacity-90 transition-opacity">
-                    {card}
+                  <a href={m.url} target="_blank" rel="noopener noreferrer" className="block h-full hover:opacity-90 transition-opacity">
+                    {tile}
                   </a>
                 ) : (
-                  card
+                  tile
                 )}
-              </li>
+              </div>
             );
           })}
-        </ol>
+        </div>
       </div>
     </PageShell>
   );
