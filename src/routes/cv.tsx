@@ -59,6 +59,11 @@ const projects = [
     logos: [tecnicoLogo, santanderLogo],
   },
   {
+    name: "SPIRIT",
+    funder: "FCT Mobility · 2025",
+    desc: "SuperPosition of Ionic gRadienTs. Supports an international research stay for a postdoctoral collaborator, as Host.",
+  },
+  {
     name: "3DS-Relax",
     funder: "IDI&CA, Universidade Politécnica de Lisboa · 2026–2027",
     desc: "Psychophysiological Monitoring of Emotional States via 3D Audio and Vibration with AI-based Assessment. The project uses the SonikB3D multisensory platform, combining immersive 3D audio and vibration to promote and evaluate relaxation. Through EEG, ECG and EDA monitoring, alongside AI, it identifies the user's emotional state in real time, contributing to stress regulation, mental health and well-being. A collaboration between Instituto Superior de Engenharia de Lisboa (ISEL), Universidade Lusófona (HEI-Lab) and IST-LaSEEB/ISR.",
